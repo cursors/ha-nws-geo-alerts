@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `docs/dashboard-banner.md`: a banner template and an active-alerts list template for markdown
+  cards, with a stale-feed fallback to county-based helpers. A test renders both with Home
+  Assistant's template engine and checks the banner's filter against the integration's tiers.
+
 ## [0.1.2] - 2026-12-11
 
 ### Fixed

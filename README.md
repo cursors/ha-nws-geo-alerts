@@ -358,6 +358,11 @@ recorder:
   2026.12.0, which catches removed or renamed imports but not behaviour changes; the live 2026.12
   install is the real check.
 
+## Dashboards
+
+See [docs/dashboard-banner.md](docs/dashboard-banner.md) for a banner and an active-alerts
+list template (markdown cards) that fall back to county-based helpers while the feed is stale.
+
 ## Migrating
 
 See [docs/MIGRATION.md](docs/MIGRATION.md) for moving from a county-based alert helper.
