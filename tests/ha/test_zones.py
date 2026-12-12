@@ -223,11 +223,14 @@ async def test_unlisted_zone_is_kept(hass, aioclient_mock):
     aioclient_mock.get(f"{LIST}?area=XX&type=forecast", json=_list([("XXZ029", "Bravo")], "forecast"))
     aioclient_mock.get(f"{LIST}/county/XXC027", json=_zone("XXC027"))
     aioclient_mock.get(f"{LIST}/forecast/XXZ029", json=_zone("XXZ029"))
+    # The unlisted zone is still re-fetched with the rest; NWS no longer serves it.
+    aioclient_mock.get(f"{LIST}/county/XXC001", status=404)
     later = now + timedelta(days=31)
     await cache.async_refresh_if_needed(later)
+    assert f"{LIST}/county/XXC001" in _urls(aioclient_mock)
     assert cache.zone_count == 3
     assert cache.name("XXC001") == "Alpha"
-    assert cache.fetched_at == later
+    assert cache.fetched_at == later  # only listed zones decide freshness
 
 
 async def test_zone_body_not_dict_is_failed_zone(hass, aioclient_mock, hass_storage):
@@ -400,8 +403,12 @@ async def test_30_day_refresh_includes_on_demand_zones(hass, aioclient_mock):
     aioclient_mock.get(f"{LIST}/forecast/YYZ001", json=_named_zone("YYZ001", "Yankee"))
     cache.lookup(["YYZ001"])
     await cache.async_refresh_if_needed(now)
-    aioclient_mock.clear_requests()
+    aioclient_mock.clear_requests()  # also drops the registered mocks
+    _mock_ok(aioclient_mock)
+    aioclient_mock.get(f"{LIST}/forecast/YYZ001", json=_named_zone("YYZ001", "Yankee"))
 
-    await cache.async_refresh_if_needed(now + timedelta(days=31))
+    later = now + timedelta(days=31)
+    await cache.async_refresh_if_needed(later)
     assert f"{LIST}/forecast/YYZ001" in _urls(aioclient_mock)
+    assert cache.fetched_at == later
     assert cache.name("YYZ001") == "Yankee"
