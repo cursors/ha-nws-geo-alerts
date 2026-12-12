@@ -6,7 +6,7 @@ from collections.abc import Iterable
 
 DOMAIN = "nws_geo_alerts"
 PLATFORMS = ("binary_sensor", "sensor")
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 # Config entry data keys.
 CONF_AREA = "area"

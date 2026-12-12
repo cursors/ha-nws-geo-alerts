@@ -285,3 +285,123 @@ async def test_load_bad_fetched_at_type_never_raises(hass, hass_storage):
     assert cache.fetched_at is None
     assert cache.zone_count == 1
     assert cache.zone_vertex_count == len(RING)
+
+
+# --- on-demand fetch of UGCs outside the area listing ---------------------------------
+
+
+def _named_zone(ugc, name):
+    body = _zone(ugc)
+    body["properties"]["name"] = name
+    return body
+
+
+def _urls(mock):
+    return [str(c[1]) for c in mock.mock_calls]
+
+
+async def _filled(hass, aioclient_mock, now):
+    _mock_ok(aioclient_mock)
+    cache = ZoneCache(hass, "XX", UA)
+    await cache.async_refresh_if_needed(now)
+    aioclient_mock.clear_requests()
+    return cache
+
+
+async def test_fetches_out_of_area_ugcs_on_demand(hass, aioclient_mock, hass_storage):
+    now = dt_util.utcnow()
+    cache = await _filled(hass, aioclient_mock, now)
+    aioclient_mock.get(f"{LIST}/forecast/YYZ001", json=_named_zone("YYZ001", "Yankee"))
+    aioclient_mock.get(f"{LIST}/county/YYC003", json=_named_zone("YYC003", "Zulu"))
+
+    found, missing = cache.lookup(["XXZ029", "YYZ001", "YYC003"])
+    assert len(found) == 1 and missing == ["YYZ001", "YYC003"]
+    assert cache.missing_seen == frozenset({"YYZ001", "YYC003"})
+
+    await cache.async_refresh_if_needed(now + timedelta(minutes=1))  # not due for refresh
+    assert sorted(_urls(aioclient_mock)) == [
+        f"{LIST}/county/YYC003",
+        f"{LIST}/forecast/YYZ001",
+    ]
+    found, missing = cache.lookup(["XXZ029", "YYZ001", "YYC003"])
+    assert len(found) == 3 and missing == []
+    assert cache.missing_seen == frozenset()
+    assert cache.name("YYZ001") == "Yankee"
+    assert cache.zone_count == 5
+    assert cache.zone_vertex_count == 5 * len(RING)
+    saved = hass_storage[f"{DOMAIN}.zones_XX"]["data"]["zones"]
+    assert saved["YYC003"]["type"] == "county" and saved["YYZ001"]["type"] == "forecast"
+
+
+async def test_resolved_zones_leave_missing_seen(hass, aioclient_mock):
+    """Codes looked up during the first fill are not reported missing once it lands."""
+    _mock_ok(aioclient_mock)
+    cache = ZoneCache(hass, "XX", UA)
+    assert cache.lookup(["XXC001"])[1] == ["XXC001"]
+    await cache.async_refresh_if_needed(dt_util.utcnow())
+    assert cache.missing_seen == frozenset()
+    assert len(_urls(aioclient_mock)) == 5  # the fill only: nothing fetched twice
+
+
+async def test_on_demand_failure_backs_off(hass, aioclient_mock):
+    now = dt_util.utcnow()
+    cache = await _filled(hass, aioclient_mock, now)
+    aioclient_mock.get(f"{LIST}/forecast/YYZ001", status=500)
+
+    cache.lookup(["YYZ001"])
+    await cache.async_refresh_if_needed(now)
+    assert _urls(aioclient_mock) == [f"{LIST}/forecast/YYZ001"]
+
+    cache.lookup(["YYZ001"])
+    await cache.async_refresh_if_needed(now + timedelta(hours=1))
+    assert len(_urls(aioclient_mock)) == 1  # backing off
+    assert cache.missing_seen == frozenset({"YYZ001"})
+
+    cache.lookup(["YYZ001"])
+    await cache.async_refresh_if_needed(now + timedelta(hours=6))
+    assert len(_urls(aioclient_mock)) == 2
+
+
+async def test_failed_ugc_not_retried_once_unreferenced(hass, aioclient_mock):
+    now = dt_util.utcnow()
+    cache = await _filled(hass, aioclient_mock, now)
+    aioclient_mock.get(f"{LIST}/forecast/YYZ001", status=404)
+    cache.lookup(["YYZ001"])
+    await cache.async_refresh_if_needed(now)
+    await cache.async_refresh_if_needed(now + timedelta(hours=7))  # no alert lists it now
+    assert len(_urls(aioclient_mock)) == 1
+
+
+async def test_on_demand_never_fetches_invalid_codes(hass, aioclient_mock):
+    now = dt_util.utcnow()
+    cache = await _filled(hass, aioclient_mock, now)
+    cache.lookup(["../x", "YYX001", "yyz001", "YYZ01", "YYZ0011"])
+    await cache.async_refresh_if_needed(now)
+    assert aioclient_mock.call_count == 0
+
+
+async def test_on_demand_is_capped_per_run(hass, aioclient_mock):
+    now = dt_util.utcnow()
+    cache = await _filled(hass, aioclient_mock, now)
+    codes = [f"YYZ{n:03d}" for n in range(1, 26)]
+    for code in codes:
+        aioclient_mock.get(f"{LIST}/forecast/{code}", json=_zone(code))
+    cache.lookup(codes)
+    await cache.async_refresh_if_needed(now)
+    assert aioclient_mock.call_count == zones_mod.MAX_ON_DEMAND == 20
+    await cache.async_refresh_if_needed(now)  # the rest, without another lookup
+    assert aioclient_mock.call_count == 25
+    assert cache.lookup(codes)[1] == []
+
+
+async def test_30_day_refresh_includes_on_demand_zones(hass, aioclient_mock):
+    now = dt_util.utcnow()
+    cache = await _filled(hass, aioclient_mock, now)
+    aioclient_mock.get(f"{LIST}/forecast/YYZ001", json=_named_zone("YYZ001", "Yankee"))
+    cache.lookup(["YYZ001"])
+    await cache.async_refresh_if_needed(now)
+    aioclient_mock.clear_requests()
+
+    await cache.async_refresh_if_needed(now + timedelta(days=31))
+    assert f"{LIST}/forecast/YYZ001" in _urls(aioclient_mock)
+    assert cache.name("YYZ001") == "Yankee"

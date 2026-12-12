@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-11
+
+### Fixed
+
+- **Zone-based alerts that also list zones in another state were stuck at `regional`,
+  precision `unknown`.** The zone cache held only the zones in the configured state's listing,
+  so an alert from an office near a state line (for example a Tulsa Wind Advisory listing
+  Arkansas zones) could never resolve every zone. Any UGC an active alert lists that is not
+  cached is now fetched on demand right after the assessment that found it (at most 20 per
+  cycle, malformed codes never requested, failures retried after 6 hours only while an alert
+  still lists them), stored, and refreshed with the rest every 30 days.
+- Diagnostics `missing_ugcs_seen` now lists only codes that are still unresolved. It used to keep
+  every code ever looked up without geometry, including those looked up while the first fill was
+  still running.
+
 ## [0.1.1] - 2026-12-11
 
 First public release.

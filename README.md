@@ -295,6 +295,13 @@ Treat distances as good to roughly a mile, not to the tenth shown.
   `nws_geo_alerts.zones_<area>`) and refreshed every 30 days. If the refresh fails, it retries
   after 6 hours and the old cache is kept. A listing that comes back empty or bad never shrinks
   the cache: zones are only added or replaced, never dropped.
+- **Zones outside the listing:** an office near a state line issues alerts that also list zones
+  in the next state (for example a Tulsa advisory listing Arkansas zones), and those are not in
+  your state's listing. Any UGC an active alert lists that is not cached is fetched on its own
+  right after the assessment that found it (at most 20 per cycle, same pace), stored with the
+  rest, and included in the 30-day refresh. The request carries only the code from the public
+  alert, and only codes of the form `XXC000` or `XXZ000` are requested. A code that fails is not
+  retried for 6 hours, and not at all once no alert lists it.
 
 ## Privacy
 
@@ -331,10 +338,11 @@ recorder:
   storms are going. Storm motion from the alert text is exposed as attributes only.
 - **Watches use whole-zone geometry.** A watch covers whole counties or zones, so "at home"
   means home's zone is in the watch and distances are to zone edges.
-- **An alert with unknown geometry and no home UGC match is `regional`** with no distance. This
-  includes zone-based alerts listing UGC codes outside the configured area (they are not in the
-  zone cache), and every alert without a polygon before the zone cache's first fill completes;
-  both read `regional`, precision `unknown`, unless a home UGC matches.
+- **An alert with unknown geometry and no home UGC match is `regional`** with no distance: a
+  zone-based alert counts as `zone` precision only when every zone it lists has geometry, because
+  a missing zone could be the nearest one. This applies to every alert without a polygon before
+  the zone cache's first fill completes (a minute or two after first setup), and to an alert
+  listing a zone whose on-demand fetch is failing.
 - **A restart or reload during a feed outage** shows `unknown` (startup grace) and then
   `unavailable`, even for warnings that were on before: the last-known alerts are not persisted
   across restarts.

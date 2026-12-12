@@ -103,9 +103,11 @@ class StubZones:
 
     def __init__(self) -> None:
         self.calls: list[datetime] = []
+        self.events: list[str] = []
         self.block: asyncio.Event | None = None
 
     def lookup(self, ugcs):
+        self.events.append("lookup")
         return [], list(ugcs)
 
     def name(self, ugc):
@@ -113,6 +115,7 @@ class StubZones:
 
     async def async_refresh_if_needed(self, now):
         self.calls.append(now)
+        self.events.append("upkeep")
         if self.block is not None:
             await self.block.wait()
 
@@ -593,6 +596,17 @@ async def test_zone_refresh_started_without_overlap(hass, aioclient_mock, home, 
     start.tick(timedelta(seconds=60))
     await _refresh(coord)
     assert zones.calls == [T0, T0 + timedelta(seconds=120)]
+
+
+async def test_zone_upkeep_starts_after_the_assessment(hass, aioclient_mock, home, start):
+    """Codes first looked up at a tick are fetched by that tick's upkeep, not the next one's."""
+    watch = _feature("watch", "Tornado Watch", ugc=("YYZ001",))
+    aioclient_mock.get(FEED, json=_body(watch))
+    coord, zones = _make(hass)
+    await _refresh(coord)
+    for _ in range(5):
+        await asyncio.sleep(0)
+    assert zones.events == ["lookup", "upkeep"]
 
 
 async def test_options_and_defaults(hass, aioclient_mock, home, start):

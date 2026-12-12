@@ -200,7 +200,6 @@ class GeoAlertsCoordinator(DataUpdateCoordinator[GeoAlertsData]):
         """Fetch (unless backing off) and recompute. Never raises."""
         now = dt_util.utcnow()
         try:
-            self._start_zone_refresh(now)
             if (
                 self._next_fetch_after is None
                 or now >= self._next_fetch_after - BACKOFF_TOLERANCE
@@ -209,7 +208,10 @@ class GeoAlertsCoordinator(DataUpdateCoordinator[GeoAlertsData]):
         except Exception as err:  # noqa: BLE001 - never raise from an update
             _LOGGER.exception("Unexpected error while polling NWS alerts")
             self._last_error = f"unexpected error: {err!r}"
-        return self._compute(now)
+        data = self._compute(now)
+        # After the assessment, so UGCs it found uncached are fetched before the next tick.
+        self._start_zone_refresh(now)
+        return data
 
     async def _poll(self, now: datetime) -> None:
         try:
