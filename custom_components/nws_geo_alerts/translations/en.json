@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NWS Geo Alerts",
+        "description": "Classify National Weather Service alerts by their geographic relation to your home. Only a state/area code is sent to api.weather.gov; your home location never leaves Home Assistant.\n\n**Not a life-safety device.** This unofficial integration can be late, wrong or silent (network, API, Home Assistant or configuration problems). Never rely on it as your only warning: keep NOAA Weather Radio, Wireless Emergency Alerts and local sirens and media. Use at your own risk.",
+        "data": {
+          "area": "Area (two-letter state code)",
+          "home_ugcs": "Home UGC codes (comma-separated)",
+          "contact": "Contact (email or URL for the User-Agent)"
+        },
+        "data_description": {
+          "area": "The NWS area to poll: your two-letter state code, such as TX.",
+          "home_ugcs": "The county (C) and forecast zone (Z) codes covering your home, such as XXC123,XXZ045. See the README for how to look them up.",
+          "contact": "NWS asks API clients to identify themselves. This is sent only in the User-Agent header."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure NWS Geo Alerts",
+        "description": "Change the home UGC codes and the contact. The area ({area}) cannot be changed here: to use a different area, remove the integration and add it again.",
+        "data": {
+          "home_ugcs": "Home UGC codes (comma-separated)",
+          "contact": "Contact (email or URL for the User-Agent)"
+        },
+        "data_description": {
+          "home_ugcs": "The county (C) and forecast zone (Z) codes covering your home, such as XXC123,XXZ045. See the README for how to look them up.",
+          "contact": "NWS asks API clients to identify themselves. This is sent only in the User-Agent header."
+        }
+      }
+    },
+    "error": {
+      "invalid_area": "Enter a two-letter area code.",
+      "invalid_ugc": "Enter one or more UGC codes such as XXC123 or XXZ045, separated by commas.",
+      "invalid_contact": "Enter a contact as a single line of printable characters (at most 200)."
+    },
+    "abort": {
+      "already_configured": "This area is already configured.",
+      "reconfigure_successful": "The integration was reconfigured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NWS Geo Alerts options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "immediate_mi": "Immediate distance (mi)",
+          "nearby_mi": "Nearby distance (mi)",
+          "regional_mi": "Regional distance (mi)",
+          "stale_minutes": "Stale after (minutes)",
+          "event_types": "Tracked alert types"
+        },
+        "data_description": {
+          "scan_interval": "How often to poll the NWS feed. Minimum 60 seconds, maximum 3600.",
+          "immediate_mi": "Situational-awareness distance for 'immediate' alerts. This is not a safety boundary.",
+          "nearby_mi": "Situational-awareness distance for 'nearby' alerts. This is not a safety boundary.",
+          "regional_mi": "Situational-awareness distance for 'regional' alerts. This is not a safety boundary.",
+          "stale_minutes": "Mark the feed stale when there has been no successful update for this long. Minimum 2, and at least two polling intervals.",
+          "event_types": "Warning and watch types that get their own entities. Select at least one."
+        }
+      }
+    },
+    "error": {
+      "thresholds_order": "Distances must satisfy 0 < immediate < nearby < regional.",
+      "no_event_types": "Select at least one alert type.",
+      "stale_too_short": "Stale after must be at least two polling intervals."
+    }
+  }
+}

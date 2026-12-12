@@ -1,0 +1,12 @@
+{
+  "domain": "nws_geo_alerts",
+  "name": "NWS Geo Alerts",
+  "codeowners": ["@cursors"],
+  "config_flow": true,
+  "documentation": "https://github.com/cursors/ha-nws-geo-alerts",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/cursors/ha-nws-geo-alerts/issues",
+  "requirements": [],
+  "version": "0.1.1"
+}

@@ -1,0 +1,7 @@
+# Python >=3.14.2 is required by homeassistant 2026.12.0 (PyPI requires_python).
+# NOTE: as of 2026-12-05 the newest pytest-homeassistant-custom-component on PyPI is
+# 0.13.375, which pins homeassistant==2026.10.4 (no release yet pins 2026.12.0).
+# Bump this line when a release pinning homeassistant==2026.12.0 is published.
+pytest-homeassistant-custom-component==0.13.375
+geographiclib==2.1
+aioresponses==0.7.9

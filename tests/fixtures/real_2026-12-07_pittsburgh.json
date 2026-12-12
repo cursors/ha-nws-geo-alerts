@@ -1,0 +1,276 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.136620db688355973bb239f68d33df0ca15b41e0.001.1",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.6,
+       40.25
+      ],
+      [
+       -80.62,
+       40.28
+      ],
+      [
+       -80.62,
+       40.29
+      ],
+      [
+       -80.61,
+       40.29
+      ],
+      [
+       -80.6,
+       40.31
+      ],
+      [
+       -80.6,
+       40.32
+      ],
+      [
+       -80.48,
+       40.4
+      ],
+      [
+       -80.4,
+       40.28
+      ],
+      [
+       -80.6,
+       40.25
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.136620db688355973bb239f68d33df0ca15b41e0.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.136620db688355973bb239f68d33df0ca15b41e0.001.1",
+    "areaDesc": "Washington, PA; Brooke, WV",
+    "geocode": {
+     "SAME": [
+      "042125",
+      "054009"
+     ],
+     "UGC": [
+      "PAC125",
+      "WVC009"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/county/PAC125",
+     "https://api.weather.gov/zones/county/WVC009"
+    ],
+    "references": [],
+    "sent": "2026-12-07T03:14:00-05:00",
+    "effective": "2026-12-07T03:14:00-05:00",
+    "onset": "2026-12-07T03:14:00-05:00",
+    "expires": "2026-12-07T03:30:00-05:00",
+    "ends": "2026-12-07T03:30:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Extreme",
+    "certainty": "Observed",
+    "urgency": "Immediate",
+    "event": "Tornado Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Pittsburgh PA",
+    "headline": "Tornado Warning issued December 7 at 3:14AM EST until December 7 at 3:30AM EST by NWS Pittsburgh PA",
+    "description": "TORPBZ\n\nThe National Weather Service in Pittsburgh has issued a\n\n* Tornado Warning for...\nWest Central Washington County in southwestern Pennsylvania...\nBrooke County in northern West Virginia...\n\n* Until 330 AM EST.\n\n* At 314 AM EST, a severe thunderstorm capable of producing a tornado\nwas located near Avella, moving northeast at 50 mph.\n\nHAZARD...Tornado.\n\nSOURCE...Radar indicated rotation.\n\nIMPACT...Flying debris will be dangerous to those caught without\nshelter. Mobile homes will be damaged or destroyed. Damage\nto roofs, windows and vehicles will occur. Tree damage is\nlikely.\n\n* Locations impacted include...\nWellsburg, Avella, Follansbee, Hooverson Heights, Franklin and\nRockdale.",
+    "instruction": "Move to an interior room on the lowest floor of a well-built building\naway from windows. If you are outdoors, in a mobile home, or in a\nvehicle, move to the closest substantial shelter and protect yourself\nfrom flying debris.",
+    "response": "Shelter",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "TORPBZ"
+     ],
+     "WMOidentifier": [
+      "WFUS51 KPBZ 070814"
+     ],
+     "eventMotionDescription": [
+      "2026-12-07T08:14:00-00:00...storm...246DEG...43KT...40.31,-80.5"
+     ],
+     "maxHailSize": [
+      "0.00"
+     ],
+     "tornadoDetection": [
+      "RADAR INDICATED"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KPBZ.TO.W.0063.261207T0814Z-261207T0830Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-07T03:30:00-05:00"
+     ],
+     "WEAHandling": [
+      "Imminent Threat"
+     ],
+     "CMAMtext": [
+      "NWS: TORNADO WARNING in this area til 3:30 AM EST. Take shelter now. Check media."
+     ],
+     "CMAMlongtext": [
+      "National Weather Service: TORNADO WARNING in this area until 3:30 AM EST. Take shelter now in a basement or an interior room on the lowest floor of a sturdy building. If you are outdoors, in a mobile home, or in a vehicle, move to the closest substantial shelter and protect yourself from flying debris. Check media."
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "TOR"
+     ],
+     "NationalWeatherService": [
+      "TOW"
+     ]
+    },
+    "replacedBy": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9168edfb3ced6dbb52e8a0168caa883505988a98.001.1",
+    "replacedAt": "2026-12-07T03:23:00-05:00"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3cec28387b3ec6fca23c8db1224ac24302dcc9fc.001.1",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -80.62,
+       40
+      ],
+      [
+       -80.5,
+       40.25
+      ],
+      [
+       -79.97,
+       40.4
+      ],
+      [
+       -79.97,
+       40.04
+      ],
+      [
+       -80.62,
+       40
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3cec28387b3ec6fca23c8db1224ac24302dcc9fc.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.3cec28387b3ec6fca23c8db1224ac24302dcc9fc.001.1",
+    "areaDesc": "Allegheny, PA; Washington, PA; Brooke, WV; Marshall, WV; Ohio, WV",
+    "geocode": {
+     "SAME": [
+      "042003",
+      "042125",
+      "054009",
+      "054051",
+      "054069"
+     ],
+     "UGC": [
+      "PAC003",
+      "PAC125",
+      "WVC009",
+      "WVC051",
+      "WVC069"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/county/PAC003",
+     "https://api.weather.gov/zones/county/PAC125",
+     "https://api.weather.gov/zones/county/WVC009",
+     "https://api.weather.gov/zones/county/WVC051",
+     "https://api.weather.gov/zones/county/WVC069"
+    ],
+    "references": [],
+    "sent": "2026-12-07T03:22:00-05:00",
+    "effective": "2026-12-07T03:22:00-05:00",
+    "onset": "2026-12-07T03:22:00-05:00",
+    "expires": "2026-12-07T04:00:00-05:00",
+    "ends": "2026-12-07T04:00:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Observed",
+    "urgency": "Immediate",
+    "event": "Severe Thunderstorm Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Pittsburgh PA",
+    "headline": "Severe Thunderstorm Warning issued December 7 at 3:22AM EST until December 7 at 4:00AM EST by NWS Pittsburgh PA",
+    "description": "SVRPBZ\n\nThe National Weather Service in Pittsburgh has issued a\n\n* Severe Thunderstorm Warning for...\nSouth Central Allegheny County in southwestern Pennsylvania...\nWashington County in southwestern Pennsylvania...\nBrooke County in northern West Virginia...\nMarshall County in northern West Virginia...\nOhio County in northern West Virginia...\n\n* Until 400 AM EST.\n\n* At 322 AM EST, a severe thunderstorm was located near Wolfdale, or\n6 miles west of Washington, moving northeast at 50 mph.\n\nHAZARD...60 mph wind gusts.\n\nSOURCE...Radar indicated.\n\nIMPACT...Expect damage to roofs, siding, and trees.\n\n* Locations impacted include...\nMount Lebanon, Bethel Park, McMurray, Washington, Canonsburg,\nValley Grove, Gastonville, Baldwin, Upper St. Clair, Whitehall,\nSouth Park Township, Cecil-Bishop, Brentwood, Castle Shannon,\nPleasant Hills, Bridgeville and Wolfdale.",
+    "instruction": "Seek shelter inside a well-built structure and stay away from\nwindows. This storm is capable of producing damaging winds.",
+    "response": "Shelter",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "SVRPBZ"
+     ],
+     "WMOidentifier": [
+      "WUUS51 KPBZ 070822"
+     ],
+     "eventMotionDescription": [
+      "2026-12-07T08:22:00-00:00...storm...246DEG...63KT...40.16,-80.36"
+     ],
+     "windThreat": [
+      "RADAR INDICATED"
+     ],
+     "maxWindGust": [
+      "60 MPH"
+     ],
+     "hailThreat": [
+      "RADAR INDICATED"
+     ],
+     "maxHailSize": [
+      "0.00"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KPBZ.SV.W.0379.261207T0822Z-261207T0900Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-07T04:00:00-05:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "SVR"
+     ],
+     "NationalWeatherService": [
+      "SVW"
+     ]
+    },
+    "replacedBy": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.741485e9fd346a580a4c23cf061f608846639c27.001.1",
+    "replacedAt": "2026-12-07T03:53:00-05:00"
+   }
+  }
+ ]
+}

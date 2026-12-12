@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"  # homeassistant 2026.12.0 requires >=3.14.2
+      - run: pip install -r requirements_test.txt
+      - run: pytest
+
+  import-smoke:
+    # The harness cannot install HA 2026.12 yet, so this at least imports every
+    # HA-facing module under the release the integration targets. Required.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install homeassistant==2026.12.0
+      - run: >-
+          PYTHONPATH=. python -c "import custom_components.nws_geo_alerts.config_flow,
+          custom_components.nws_geo_alerts.coordinator, custom_components.nws_geo_alerts.entity,
+          custom_components.nws_geo_alerts.sensor, custom_components.nws_geo_alerts.binary_sensor,
+          custom_components.nws_geo_alerts.diagnostics, custom_components.nws_geo_alerts.zones"
+
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          ignore: brands
